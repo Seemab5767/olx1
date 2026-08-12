@@ -1,0 +1,465 @@
+/* =========================================================
+   GLOBAL RESET
+   We remove default browser margin/padding so we have full
+   control over spacing ourselves.
+   ========================================================= */
+* {
+  margin: 0;              /* margin: removes default spacing OUTSIDE elements */
+  padding: 0;             /* padding: removes default spacing INSIDE elements */
+  box-sizing: border-box; /* makes width/height include padding & border */
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif; /* font-family: sets the text font for the whole page */
+  background-color: #f9f9f9;                 /* background-color: light gray page background */
+  color: #0f0f0f;                            /* color: default text color */
+  transition: background-color 0.3s, color 0.3s; /* transition: smoothly animates dark mode changes */
+}
+
+/* =========================================================
+   DARK MODE
+   This class is toggled on <body> by JavaScript.
+   When present, it overrides colors for a dark theme.
+   ========================================================= */
+body.dark-mode {
+  background-color: #181818;
+  color: #f1f1f1;
+}
+
+body.dark-mode #header {
+  background-color: #202020;
+  border-bottom: 1px solid #333;
+}
+
+body.dark-mode #sidebar {
+  background-color: #202020;
+}
+
+body.dark-mode .video-card {
+  background-color: #212121;
+}
+
+body.dark-mode #searchInput {
+  background-color: #121212;
+  color: #fff;
+  border-color: #555;
+}
+
+/* =========================================================
+   HEADER
+   position: fixed -> keeps the header glued to the top of the
+   screen even while the page scrolls.
+   ========================================================= */
+#header {
+  position: fixed;       /* position:fixed -> stays in place during scroll */
+  top: 0;                /* top: 0 -> stick to the very top of the screen */
+  left: 0;               /* left: 0 -> stick to the very left */
+  right: 0;               /* right: 0 -> stretch to the very right (full width) */
+  height: 60px;           /* height: fixed header height */
+  z-index: 1000;          /* z-index: makes sure header stays ABOVE other content */
+
+  display: flex;                  /* display:flex -> lay out children in a row */
+  align-items: center;            /* align-items -> vertically center header items */
+  justify-content: space-between; /* justify-content -> push left/middle/right apart */
+
+  background-color: #ffffff;      /* background-color: white header background */
+  border-bottom: 1px solid #e0e0e0; /* border: thin line separating header from page */
+  padding: 0 16px;                /* padding: breathing room on left & right */
+  gap: 16px;                      /* gap: spacing between the 3 header sections */
+}
+
+.header-section {
+  display: flex;         /* flex again so icons inside line up in a row */
+  align-items: center;
+  gap: 12px;              /* gap: space between icons inside each section */
+}
+
+#headerMiddle {
+  flex: 1;                /* flex:1 -> middle section grows to fill available space */
+  max-width: 600px;       /* width limit so search bar isn't too huge on wide screens */
+  justify-content: center;
+}
+
+/* Icon buttons (menu, dark mode, bell) share this style */
+.icon-btn {
+  background: none;
+  border: none;
+  font-size: 20px;        /* font-size: controls icon/text size */
+  cursor: pointer;        /* cursor:pointer -> shows a hand icon on hover, hints it's clickable */
+  padding: 8px;
+  border-radius: 50%;     /* border-radius:50% -> makes the button a circle */
+  transition: background-color 0.2s, transform 0.2s; /* transition: smooth hover animation */
+}
+
+.icon-btn:hover {
+  background-color: #f0f0f0; /* hover effect: light gray circle appears behind icon */
+  transform: scale(1.1);     /* transform:scale -> icon grows slightly on hover */
+}
+
+body.dark-mode .icon-btn:hover {
+  background-color: #333;
+}
+
+#darkModeBtn {
+  width: auto;
+  font-size: 14px;
+  border-radius: 20px;
+  border: 1px solid #ccc;
+}
+
+#logo {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: bold;       /* font-weight: makes the logo text bold */
+  font-size: 20px;
+  color: #ff0000;          /* YouTube-style red */
+}
+
+/* Search input + button */
+#searchInput {
+  width: 100%;
+  height: 38px;
+  padding: 0 16px;                 /* padding: inner spacing so text isn't glued to edges */
+  border: 1px solid #ccc;          /* border: visible outline around search box */
+  border-radius: 20px 0 0 20px;    /* border-radius: rounds only the left corners */
+  font-size: 15px;
+  outline: none;
+}
+
+#searchBtn {
+  height: 38px;
+  width: 60px;
+  border: 1px solid #ccc;
+  border-left: none;
+  border-radius: 0 20px 20px 0;    /* rounds only the right corners, so it "joins" the input */
+  background-color: #f8f8f8;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.2s;
+}
+
+#searchBtn:hover {
+  background-color: #e2e2e2;       /* hover effect on search button */
+}
+
+#profileImg {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;      /* border-radius:50% -> circular profile picture */
+  object-fit: cover;       /* object-fit:cover -> image fills the circle without stretching */
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border 0.2s;
+}
+
+#profileImg:hover {
+  border: 2px solid #ff0000; /* hover effect: red ring appears around avatar */
+}
+
+/* Notification message box - hidden until JS shows it */
+#notificationMsg {
+  display: none;            /* hidden by default */
+  position: absolute;       /* position:absolute -> positioned relative to #header (its nearest
+                                positioned ancestor, since #header has position:fixed) */
+  top: 60px;                /* top: place it just under the header */
+  right: 90px;               /* right: align it near the bell icon */
+  background-color: #323232;
+  color: #fff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3); /* box-shadow: soft shadow gives it a "floating" look */
+  z-index: 1001;
+}
+
+#notificationMsg.show {
+  display: block;           /* JS adds this class to reveal the message */
+}
+
+/* Profile dropdown menu - hidden until JS shows it */
+#profileDropdown {
+  display: none;
+  position: absolute;
+  top: 60px;
+  right: 16px;
+  background-color: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  min-width: 160px;
+  z-index: 1001;
+  overflow: hidden;         /* overflow:hidden -> keeps rounded corners clean on children */
+}
+
+#profileDropdown.show {
+  display: block;
+}
+
+#profileDropdown p {
+  padding: 10px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+#profileDropdown p:hover {
+  background-color: #f0f0f0;
+}
+
+/* =========================================================
+   SIDEBAR
+   position: fixed -> stays glued to the left side of the
+   screen, below the header, while main content scrolls.
+   ========================================================= */
+#sidebar {
+  position: fixed;         /* fixed so it never moves when the page scrolls */
+  top: 60px;               /* top:60px -> starts right below the header */
+  left: 0;
+  bottom: 0;                /* bottom:0 -> stretches all the way to bottom of screen */
+  width: 220px;             /* width: normal (expanded) sidebar width */
+  background-color: #ffffff;
+  overflow-y: auto;         /* overflow-y:auto -> sidebar scrolls internally if list is long */
+  transition: width 0.3s ease; /* transition: smooth collapse/expand animation */
+  z-index: 900;
+  padding-top: 12px;
+}
+
+/* Collapsed state, toggled by JS on menu button click */
+#sidebar.collapsed {
+  width: 70px;
+}
+
+#sidebar.collapsed .sidebar-text {
+  display: none;            /* hide text labels, show icons only, when collapsed */
+}
+
+#sidebarList {
+  list-style: none;         /* removes bullet points from the <ul> */
+}
+
+.sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 20px;
+  cursor: pointer;
+  font-size: 15px;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+.sidebar-item:hover {
+  background-color: #f0f0f0; /* hover effect on sidebar links */
+}
+
+body.dark-mode .sidebar-item:hover {
+  background-color: #333;
+}
+
+/* =========================================================
+   MAIN CONTENT
+   This is the ONLY scrollable area of the page.
+   margin-top/margin-left push it out from under the fixed
+   header & sidebar; overflow-y:auto lets IT scroll on its own.
+   ========================================================= */
+#mainContent {
+  margin-top: 60px;         /* margin-top: pushes content below the fixed header */
+  margin-left: 220px;       /* margin-left: pushes content right of the fixed sidebar */
+  padding: 20px;
+  height: calc(100vh - 60px); /* height: fills exactly the remaining screen height */
+  overflow-y: auto;         /* overflow-y:auto -> ONLY this section scrolls vertically */
+  transition: margin-left 0.3s ease; /* animates when sidebar collapses */
+}
+
+/* When sidebar is collapsed, shift main content to match */
+#sidebar.collapsed ~ #mainContent {
+  margin-left: 70px;
+}
+
+/* =========================================================
+   FILTER BUTTONS
+   ========================================================= */
+#filterSection {
+  display: flex;            /* flex row of filter chips */
+  flex-direction: row;      /* flex-direction:row -> lay buttons out left to right */
+  flex-wrap: wrap;          /* wraps to a new line on small screens */
+  gap: 12px;                /* gap: even spacing between buttons */
+  margin-bottom: 20px;
+}
+
+.filter-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: #f0f0f0;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.15s;
+}
+
+.filter-btn:hover {
+  background-color: #d9d9d9;
+  transform: translateY(-2px); /* transform:translateY -> slight lift on hover */
+}
+
+/* Highlight style applied by JS to the currently selected filter */
+.filter-btn.active-filter {
+  background-color: #0f0f0f;
+  color: #ffffff;
+}
+
+body.dark-mode .filter-btn {
+  background-color: #333;
+  color: #eee;
+}
+
+body.dark-mode .filter-btn.active-filter {
+  background-color: #ff0000;
+}
+
+/* =========================================================
+   VIDEO GRID
+   ========================================================= */
+#videoGrid {
+  display: flex;             /* flex layout for the card grid */
+  flex-wrap: wrap;           /* flex-wrap -> cards move to next line when row is full */
+  gap: 24px;                 /* gap: spacing between video cards */
+  justify-content: flex-start;
+}
+
+.video-card {
+  width: 300px;               /* width: fixed card width */
+  background-color: #ffffff;
+  border-radius: 12px;        /* border-radius: rounded card corners */
+  overflow: hidden;           /* overflow:hidden -> clips thumbnail to rounded corners */
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1); /* box-shadow: subtle card elevation */
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease; /* smooth hover animation */
+}
+
+/* Hovering over a card slightly enlarges it (transform:scale) */
+.video-card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+.thumbnail {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;          /* object-fit:cover -> image fills box without distortion */
+}
+
+.video-info {
+  padding: 12px;
+}
+
+.video-title {
+  font-size: 16px;
+  font-weight: 600;           /* font-weight: semi-bold title */
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.channel-name {
+  font-size: 14px;
+  color: #606060;
+  margin-bottom: 2px;
+}
+
+.video-meta {
+  font-size: 13px;
+  color: #909090;
+  margin-bottom: 10px;
+}
+
+body.dark-mode .channel-name,
+body.dark-mode .video-meta {
+  color: #aaa;
+}
+
+.card-actions {
+  display: flex;
+  justify-content: space-between; /* justify-content -> spreads Like & Subscribe apart */
+  align-items: center;
+  gap: 8px;
+}
+
+.like-btn {
+  padding: 6px 12px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  background-color: #fff;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+/* JS adds this class when Like is clicked -> changes color */
+.like-btn.liked {
+  background-color: #ff0000;
+  color: #ffffff;
+  border-color: #ff0000;
+}
+
+.sub-btn {
+  padding: 6px 14px;
+  border: none;
+  border-radius: 20px;
+  background-color: #0f0f0f;
+  color: #ffffff;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+/* JS adds this class after clicking Subscribe -> becomes "Subscribed" style */
+.sub-btn.subscribed {
+  background-color: #d9d9d9;
+  color: #0f0f0f;
+}
+
+/* =========================================================
+   RESPONSIVE LAYOUT (media queries)
+   Adjusts the layout for tablets and phones.
+   ========================================================= */
+
+/* Tablets */
+@media (max-width: 900px) {
+  #sidebar {
+    width: 70px;              /* sidebar always starts collapsed on tablets */
+  }
+  #sidebar .sidebar-text {
+    display: none;
+  }
+  #mainContent {
+    margin-left: 70px;
+  }
+  .video-card {
+    width: 260px;
+  }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  #sidebar {
+    display: none;             /* hide sidebar completely on very small screens */
+  }
+  #mainContent {
+    margin-left: 0;             /* content takes full width when sidebar is hidden */
+  }
+  #headerMiddle {
+    max-width: none;
+  }
+  #darkModeBtn span {
+    display: none;
+  }
+  .video-card {
+    width: 100%;                /* cards stack full-width on phones */
+  }
+  #videoGrid {
+    justify-content: center;
+  }
+}

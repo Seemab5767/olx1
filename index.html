@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YouTube Clone - Practice Project</title>
+
+  <!-- Linking our external CSS file -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body id="body">
+
+  <!-- ============================================= -->
+  <!-- HEADER SECTION -->
+  <!-- This uses the semantic <header> tag.
+       It stays FIXED at the top using CSS position: fixed -->
+  <!-- ============================================= -->
+  <header id="header">
+
+    <!-- Left side of header: menu icon + logo -->
+    <div id="headerLeft" class="header-section">
+      <!-- Menu button toggles the sidebar open/close -->
+      <button id="menuBtn" class="icon-btn" title="Toggle Sidebar">☰</button>
+
+      <div id="logo">
+        <span id="logoIcon">▶</span>
+        <span id="logoText">YouTube</span>
+      </div>
+    </div>
+
+    <!-- Middle of header: search bar -->
+    <div id="headerMiddle" class="header-section">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search"
+        autocomplete="off"
+      />
+      <button id="searchBtn" title="Search">🔍</button>
+    </div>
+
+    <!-- Right side of header: icons -->
+    <div id="headerRight" class="header-section">
+
+      <!-- Dark mode toggle button -->
+      <button id="darkModeBtn" class="icon-btn">🌙 Dark Mode</button>
+
+      <!-- Notification bell -->
+      <button id="notificationBell" class="icon-btn" title="Notifications">🔔</button>
+
+      <!-- Profile picture -->
+      <img
+        id="profileImg"
+        src="https://api.dicebear.com/7.x/avataaars/svg?seed=Beginner"
+        alt="Profile Picture"
+      />
+    </div>
+
+    <!-- Notification message box (hidden by default, shown by JS) -->
+    <div id="notificationMsg">🔔 You have no new notifications!</div>
+
+    <!-- Profile dropdown menu (hidden by default, shown by JS) -->
+    <div id="profileDropdown">
+      <p id="dropdownItem1">👤 Your Channel</p>
+      <p id="dropdownItem2">⚙️ Settings</p>
+      <p id="dropdownItem3">🚪 Sign Out</p>
+    </div>
+
+  </header>
+
+  <!-- ============================================= -->
+  <!-- SIDEBAR SECTION -->
+  <!-- Semantic <nav> tag because it holds navigation links.
+       This stays FIXED on the left side using CSS position: fixed -->
+  <!-- ============================================= -->
+  <nav id="sidebar">
+    <ul id="sidebarList">
+      <li class="sidebar-item">🏠 <span class="sidebar-text">Home</span></li>
+      <li class="sidebar-item">🔥 <span class="sidebar-text">Trending</span></li>
+      <li class="sidebar-item">📺 <span class="sidebar-text">Subscriptions</span></li>
+      <li class="sidebar-item">📁 <span class="sidebar-text">Library</span></li>
+      <li class="sidebar-item">🕒 <span class="sidebar-text">History</span></li>
+      <li class="sidebar-item">🎵 <span class="sidebar-text">Music</span></li>
+      <li class="sidebar-item">🎮 <span class="sidebar-text">Gaming</span></li>
+      <li class="sidebar-item">📰 <span class="sidebar-text">News</span></li>
+      <li class="sidebar-item">⚽ <span class="sidebar-text">Sports</span></li>
+    </ul>
+  </nav>
+
+  <!-- ============================================= -->
+  <!-- MAIN CONTENT SECTION -->
+  <!-- Semantic <main> tag. This is the ONLY part of the
+       page that scrolls (the header and sidebar stay fixed) -->
+  <!-- ============================================= -->
+  <main id="mainContent">
+
+    <!-- Filter buttons row -->
+    <section id="filterSection">
+      <button id="filterAll" class="filter-btn active-filter">All</button>
+      <button id="filterMusic" class="filter-btn">Music</button>
+      <button id="filterGaming" class="filter-btn">Gaming</button>
+      <button id="filterProgramming" class="filter-btn">Programming</button>
+      <button id="filterNews" class="filter-btn">News</button>
+      <button id="filterSports" class="filter-btn">Sports</button>
+    </section>
+
+    <!-- Video cards grid -->
+    <section id="videoGrid">
+
+      <!-- ===== VIDEO CARD 1 ===== -->
+      <article id="videoCard1" class="video-card" data-category="programming">
+        <img class="thumbnail" src="https://picsum.photos/seed/101/400/225" alt="Video thumbnail" />
+        <div class="video-info">
+          <h3 class="video-title">Learn JavaScript in 1 Hour</h3>
+          <p class="channel-name">Code Academy</p>
+          <p class="video-meta">1.2M views • 3 days ago</p>
+          <div class="card-actions">
+            <button id="likeBtn1" class="like-btn">👍 Like</button>
+            <button id="subBtn1" class="sub-btn">Subscribe</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== VIDEO CARD 2 ===== -->
+      <article id="videoCard2" class="video-card" data-category="music">
+        <img class="thumbnail" src="https://picsum.photos/seed/102/400/225" alt="Video thumbnail" />
+        <div class="video-info">
+          <h3 class="video-title">Top 10 Lofi Beats to Relax</h3>
+          <p class="channel-name">Chill Music</p>
+          <p class="video-meta">890K views • 1 week ago</p>
+          <div class="card-actions">
+            <button id="likeBtn2" class="like-btn">👍 Like</button>
+            <button id="subBtn2" class="sub-btn">Subscribe</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== VIDEO CARD 3 ===== -->
+      <article id="videoCard3" class="video-card" data-category="gaming">
+        <img class="thumbnail" src="https://picsum.photos/seed/103/400/225" alt="Video thumbnail" />
+        <div class="video-info">
+          <h3 class="video-title">Insane Gaming Montage 2026</h3>
+          <p class="channel-name">Pro Gamer</p>
+          <p class="video-meta">2.4M views • 5 hours ago</p>
+          <div class="card-actions">
+            <button id="likeBtn3" class="like-btn">👍 Like</button>
+            <button id="subBtn3" class="sub-btn">Subscribe</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== VIDEO CARD 4 ===== -->
+      <article id="videoCard4" class="video-card" data-category="news">
+        <img class="thumbnail" src="https://picsum.photos/seed/104/400/225" alt="Video thumbnail" />
+        <div class="video-info">
+          <h3 class="video-title">Breaking: Tech News Today</h3>
+          <p class="channel-name">World News</p>
+          <p class="video-meta">500K views • 2 hours ago</p>
+          <div class="card-actions">
+            <button id="likeBtn4" class="like-btn">👍 Like</button>
+            <button id="subBtn4" class="sub-btn">Subscribe</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== VIDEO CARD 5 ===== -->
+      <article id="videoCard5" class="video-card" data-category="sports">
+        <img class="thumbnail" src="https://picsum.photos/seed/105/400/225" alt="Video thumbnail" />
+        <div class="video-info">
+          <h3 class="video-title">Amazing Football Highlights</h3>
+          <p class="channel-name">Sports Central</p>
+          <p class="video-meta">3.1M views • 1 day ago</p>
+          <div class="card-actions">
+            <button id="likeBtn5" class="like-btn">👍 Like</button>
+            <button id="subBtn5" class="sub-btn">Subscribe</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== VIDEO CARD 6 ===== -->
+      <article id="videoCard6" class="video-card" data-category="programming">
+        <img class="thumbnail" src="https://picsum.photos/seed/106/400/225" alt="Video thumbnail" />
+        <div class="video-info">
+          <h3 class="video-title">CSS Flexbox Explained Simply</h3>
+          <p class="channel-name">Web Dev Simplified</p>
+          <p class="video-meta">670K views • 4 days ago</p>
+          <div class="card-actions">
+            <button id="likeBtn6" class="like-btn">👍 Like</button>
+            <button id="subBtn6" class="sub-btn">Subscribe</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== VIDEO CARD 7 ===== -->
+      <article id="videoCard7" class="video-card" data-category="music">
+        <img class="thumbnail" src="https://picsum.photos/seed/107/400/225" alt="Video thumbnail" />
+        <div class="video-info">
+          <h3 class="video-title">Guitar Solo Compilation</h3>
+          <p class="channel-name">Music World</p>
+          <p class="video-meta">1.5M views • 6 days ago</p>
+          <div class="card-actions">
+            <button id="likeBtn7" class="like-btn">👍 Like</button>
+            <button id="subBtn7" class="sub-btn">Subscribe</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== VIDEO CARD 8 ===== -->
+      <article id="videoCard8" class="video-card" data-category="gaming">
+        <img class="thumbnail" src="https://picsum.photos/seed/108/400/225" alt="Video thumbnail" />
+        <div class="video-info">
+          <h3 class="video-title">Speedrun World Record Attempt</h3>
+          <p class="channel-name">Speedy Games</p>
+          <p class="video-meta">980K views • 8 hours ago</p>
+          <div class="card-actions">
+            <button id="likeBtn8" class="like-btn">👍 Like</button>
+            <button id="subBtn8" class="sub-btn">Subscribe</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== VIDEO CARD 9 ===== -->
+      <article id="videoCard9" class="video-card" data-category="news">
+        <img class="thumbnail" src="https://picsum.photos/seed/109/400/225" alt="Video thumbnail" />
+        <div class="video-info">
+          <h3 class="video-title">Weather Update This Week</h3>
+          <p class="channel-name">Daily Report</p>
+          <p class="video-meta">210K views • 10 hours ago</p>
+          <div class="card-actions">
+            <button id="likeBtn9" class="like-btn">👍 Like</button>
+            <button id="subBtn9" class="sub-btn">Subscribe</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== VIDEO CARD 10 ===== -->
+      <article id="videoCard10" class="video-card" data-category="sports">
+        <img class="thumbnail" src="https://picsum.photos/seed/110/400/225" alt="Video thumbnail" />
+        <div class="video-info">
+          <h3 class="video-title">Basketball Dunk Contest Finals</h3>
+          <p class="channel-name">Hoops Daily</p>
+          <p class="video-meta">1.8M views • 2 days ago</p>
+          <div class="card-actions">
+            <button id="likeBtn10" class="like-btn">👍 Like</button>
+            <button id="subBtn10" class="sub-btn">Subscribe</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== VIDEO CARD 11 ===== -->
+      <article id="videoCard11" class="video-card" data-category="programming">
+        <img class="thumbnail" src="https://picsum.photos/seed/111/400/225" alt="Video thumbnail" />
+        <div class="video-info">
+          <h3 class="video-title">Build a Website From Scratch</h3>
+          <p class="channel-name">Code Academy</p>
+          <p class="video-meta">450K views • 12 hours ago</p>
+          <div class="card-actions">
+            <button id="likeBtn11" class="like-btn">👍 Like</button>
+            <button id="subBtn11" class="sub-btn">Subscribe</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ===== VIDEO CARD 12 ===== -->
+      <article id="videoCard12" class="video-card" data-category="music">
+        <img class="thumbnail" src="https://picsum.photos/seed/112/400/225" alt="Video thumbnail" />
+        <div class="video-info">
+          <h3 class="video-title">Piano Cover - Relaxing Melodies</h3>
+          <p class="channel-name">Chill Music</p>
+          <p class="video-meta">760K views • 3 days ago</p>
+          <div class="card-actions">
+            <button id="likeBtn12" class="like-btn">👍 Like</button>
+            <button id="subBtn12" class="sub-btn">Subscribe</button>
+          </div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+
+  <!-- Linking our JavaScript file. It goes at the bottom
+       so the HTML elements exist before JS tries to find them -->
+  <script src="script.js"></script>
+</body>
+</html>
